@@ -591,7 +591,7 @@ function loadTex(unit, src, uniform, raw, nearest) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.uniform1i(uniform, unit);
     loaded++;
-    if (loaded === TEX_COUNT) { window.__allReady = true; render(); }
+    if (loaded === TEX_COUNT) { window.__allReady = true; render(); requestAnimationFrame(() => render()); }
   };
   img.src = src;
 }
@@ -678,7 +678,7 @@ const PRESET_MD = { summer: '06-21', spring: '03-20', equinox: '03-20', autumn: 
 let currentDate = todayJst().slice(0, 4) + '-12-22';
 let currentHour = 11.5;
 let currentFacing = 180; // degrees (180 = South), direction the window faces outward
-let autoPlay = true;
+let autoPlay = false;
 let viewMode = 0;
 let scanPos = -1.0;
 let rangeMin = 5.5, rangeMax = 19.5;
