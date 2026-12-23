@@ -50,6 +50,8 @@
   html[lang="ja"] body, html[lang="ja"] #app { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; }
   html[lang="ja"] .seg-btn, html[lang="ja"] .icon-btn { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: none; }
   html[lang="ja"] .sun-info { font-size: 11px; letter-spacing: 0.1em; text-transform: none; }
+  .si { white-space: nowrap; }
+  @media (max-width: 640px) { .sun-info, html[lang="ja"] .sun-info { white-space: normal; width: 94vw; text-align: center; text-wrap: balance; font-size: 9.5px; letter-spacing: 0.03em; line-height: 1.6; } }
   .view-lead { color: rgba(255,255,255,0.95); }
   #hint { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 31; font-size: 13px; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 18px; background: rgba(0,0,0,0.5); color: #fff; pointer-events: none; transition: opacity 0.6s; }
   #hint.hide { opacity: 0; }
@@ -78,7 +80,7 @@
     <div id="lang-group" title="表示言語" data-i18n-title="lang.title"><button class="seg-btn lang-btn active" data-lang="ja">日本語</button><span class="lang-slash">/</span><button class="seg-btn lang-btn" data-lang="en">EN</button></div>
   </div>
 
-  <div class="sun-info"><span class="view-lead" data-i18n="info.view">視線</span> <span id="view-az">--</span> · <span class="sun-lead" data-i18n="info.sun">太陽</span> <span data-i18n="info.alt">高度</span> <span id="sun-alt">--</span> · <span data-i18n="info.az">方位</span> <span id="sun-az">--</span> · <span data-i18n="info.rise">日の出</span> <span id="sun-rise">--</span> · <span data-i18n="info.set">日の入り</span> <span id="sun-set">--</span> · <span data-i18n="info.site">東京</span></div>
+  <div class="sun-info"><span class="si"><span class="view-lead" data-i18n="info.view">視線</span> <span id="view-az">--</span></span> · <span class="si"><span class="sun-lead" data-i18n="info.sun">太陽</span> <span data-i18n="info.alt">高度</span> <span id="sun-alt">--</span></span> · <span class="si"><span data-i18n="info.az">方位</span> <span id="sun-az">--</span></span> · <span class="si"><span data-i18n="info.rise">日の出</span> <span id="sun-rise">--</span></span> · <span class="si"><span data-i18n="info.set">日の入り</span> <span id="sun-set">--</span></span> · <span class="si"><span data-i18n="info.site">東京</span></span></div>
   <div id="hint" data-i18n="hint.drag">ドラッグで見回せます</div>
   <div class="bottom-bar">
     <span class="clock" id="clock-val">11:30</span>

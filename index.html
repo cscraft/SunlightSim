@@ -60,6 +60,8 @@
   html[lang="ja"] body, html[lang="ja"] #app { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; }
   html[lang="ja"] .seg-btn, html[lang="ja"] .icon-btn, html[lang="ja"] select#facing-select { font-family: -apple-system, BlinkMacSystemFont, "Inter", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: none; }
   html[lang="ja"] .sun-info { font-size: 11px; letter-spacing: 0.1em; text-transform: none; }
+  .si { white-space: nowrap; }
+  @media (max-width: 640px) { .sun-info, html[lang="ja"] .sun-info { white-space: normal; width: 94vw; text-align: center; text-wrap: balance; font-size: 9.5px; letter-spacing: 0.03em; line-height: 1.6; } }
 </style>
 </head>
 <body>
@@ -95,7 +97,7 @@
     <div id="lang-group" title="表示言語" data-i18n-title="lang.title"><button class="seg-btn lang-btn active" data-lang="ja">日本語</button><span class="lang-slash">/</span><button class="seg-btn lang-btn" data-lang="en">EN</button></div>
   </div>
 
-  <div class="sun-info"><span class="sun-lead" data-i18n="info.sun">太陽</span> <span data-i18n="info.alt">高度</span> <span id="sun-alt">--</span> · <span data-i18n="info.az">方位</span> <span id="sun-az">--</span> · <span data-i18n="info.rise">日の出</span> <span id="sun-rise">--</span> · <span data-i18n="info.set">日の入り</span> <span id="sun-set">--</span> · <span data-i18n="info.site">東京</span></div>
+  <div class="sun-info"><span class="si"><span class="sun-lead" data-i18n="info.sun">太陽</span> <span data-i18n="info.alt">高度</span> <span id="sun-alt">--</span></span> · <span class="si"><span data-i18n="info.az">方位</span> <span id="sun-az">--</span></span> · <span class="si"><span data-i18n="info.rise">日の出</span> <span id="sun-rise">--</span></span> · <span class="si"><span data-i18n="info.set">日の入り</span> <span id="sun-set">--</span></span> · <span class="si"><span data-i18n="info.site">東京</span></span></div>
   <div class="bottom-bar">
     <span class="clock" id="clock-val">13:30</span>
     <input type="range" id="time-slider" min="5.5" max="19.5" step="0.05" value="13.5" title="時刻" data-i18n-title="slider.title" />
