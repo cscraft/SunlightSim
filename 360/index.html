@@ -558,9 +558,9 @@ const SKY_ALT = { d: 6, s: -0.8, t: -4.5, n: -10.5,
                   glowHiPM: 3.5, glowLoPM: -4.5, glowHiAM: 1.2, glowLoAM: -3.0, glowAM: 0.5 };
 // Sunlit pixels keep the photo's brightness (tinted), shade is the photo darkened. ?shade= is for checking on the real device.
 const SHADE_K = (() => { const m = /[?&]shade=([0-9.]+)/.exec(location.search); return m ? clampv(parseFloat(m[1]), 0, 0.6) : 0.30; })();
-const PATCH_ALT = 4.0, TINT_AMT = 0.5;
+const PATCH_ALT = 4.0, TINT_AMT = 0.35;
 function sunShading(altDeg) {
-  const lowSun = Math.max(0, Math.min(1, (22 - Math.max(0, altDeg)) / 20));
+  const lowSun = Math.max(0, Math.min(1, (14 - Math.max(0, altDeg)) / 14));
   const shadeS = clampv((altDeg - SKY_ALT.t) / (SKY_ALT.d - SKY_ALT.t), 0, 1);   // 0 at -4.5 deg, 1 at 6 deg
   const shadeMul = 1 - SHADE_K * shadeS;
   const pk = clampv(altDeg / PATCH_ALT, 0, 1);
