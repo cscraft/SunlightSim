@@ -574,6 +574,7 @@ function skyState(altDeg, azDeg, isAM) {
   const A = SKY_ALT, lin = (a, b, x) => clampv((a - x) / (a - b), 0, 1);
   let w;
   if (altDeg >= A.s) { const k = lin(A.d, A.s, altDeg); w = [1 - k, k, 0, 0]; }
+  else if (isAM) { const k = lin(A.s, A.n, altDeg); w = [0, 1 - k, 0, k]; }          // morning: night -> dawn glow -> day (no blue-hour photo)
   else if (altDeg >= A.t) { const k = lin(A.s, A.t, altDeg); w = [0, 1 - k, k, 0]; }
   else { const k = lin(A.t, A.n, altDeg); w = [0, 0, 1 - k, k]; }
   const hi = isAM ? A.glowHiAM : A.glowHiPM, lo = isAM ? A.glowLoAM : A.glowLoPM;
